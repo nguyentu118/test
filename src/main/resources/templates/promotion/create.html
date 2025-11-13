@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thêm khuyến mãi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border: 1px solid #ddd;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 24px;
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .required {
+            color: red;
+        }
+        input[type="text"],
+        input[type="date"],
+        input[type="number"],
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+        }
+        textarea {
+            resize: vertical;
+        }
+        .error-message {
+            color: #dc3545;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+        .button-group {
+            text-align: center;
+            margin-top: 30px;
+        }
+        .btn {
+            padding: 10px 30px;
+            text-decoration: none;
+            display: inline-block;
+            cursor: pointer;
+            border: none;
+            font-size: 14px;
+            margin: 0 5px;
+        }
+        .btn-submit {
+            background-color: #007bff;
+            color: white;
+        }
+        .btn-back {
+            background-color: #6c757d;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>THÊM MỚI KHUYẾN MÃI</h1>
+
+    <form th:action="@{/promotions/create}" th:object="${promotion}" method="post">
+
+        <!-- Tiêu đề -->
+        <div class="form-group">
+            <label>Tiêu đề <span class="required">*</span></label>
+            <input type="text" th:field="*{title}" placeholder="Nhập tiêu đề khuyến mãi">
+            <div class="error-message" th:if="${#fields.hasErrors('title')}"
+                 th:errors="*{title}"></div>
+        </div>
+
+        <!-- Thời gian bắt đầu -->
+        <div class="form-group">
+            <label>Thời gian bắt đầu <span class="required">*</span></label>
+            <input type="date" th:field="*{startDate}">
+            <div class="error-message" th:if="${#fields.hasErrors('startDate')}"
+                 th:errors="*{startDate}"></div>
+            <div class="error-message" th:if="${startDateError}"
+                 th:text="${startDateError}"></div>
+        </div>
+
+        <!-- Thời gian kết thúc -->
+        <div class="form-group">
+            <label>Thời gian kết thúc <span class="required">*</span></label>
+            <input type="date" th:field="*{endDate}">
+            <div class="error-message" th:if="${#fields.hasErrors('endDate')}"
+                 th:errors="*{endDate}"></div>
+            <div class="error-message" th:if="${endDateError}"
+                 th:text="${endDateError}"></div>
+        </div>
+
+        <!-- Mức giảm giá -->
+        <div class="form-group">
+            <label>Mức giảm giá (VNĐ) <span class="required">*</span></label>
+            <input type="number" th:field="*{discountAmount}"
+                   placeholder="Nhập mức giảm giá (tối thiểu 10.000 VNĐ)" step="1000">
+            <div class="error-message" th:if="${#fields.hasErrors('discountAmount')}"
+                 th:errors="*{discountAmount}"></div>
+        </div>
+
+        <!-- Chi tiết -->
+        <div class="form-group">
+            <label>Chi tiết <span class="required">*</span></label>
+            <textarea th:field="*{details}" rows="4"
+                      placeholder="Nhập chi tiết về chương trình khuyến mãi"></textarea>
+            <div class="error-message" th:if="${#fields.hasErrors('details')}"
+                 th:errors="*{details}"></div>
+        </div>
+
+        <!-- Nút submit -->
+        <div class="button-group">
+            <button type="submit" class="btn btn-submit">Thêm</button>
+            <a href="/promotions" class="btn btn-back">Quay lại</a>
+        </div>
+    </form>
+</div>
+</body>
+</html>
